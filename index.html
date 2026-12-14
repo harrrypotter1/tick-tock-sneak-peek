@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tick-Tock sneak peek</title>
+<meta name="claude:search" content="An interactive sneak peek of the children's picture book Tick-Tock Through Time. Children swipe through the first pages, play a find-it game with Ollie the Owl, collect stars and earn a Time-Traveller badge. Bright sky-blue flip-book with big buttons, like a storybook app or picture-book preview.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--sky:#8ED3EC;--sky2:#A9E0F2;--navy:#2E3A59;--coral:#E8664F;--amber:#F2A93B;--green:#4E9F6B;--paper:#FFF7E8;--purple:#4B2E83}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--sky) repeating-conic-gradient(from 0deg at 50% 38%,var(--sky2) 0 7.5deg,var(--sky) 7.5deg 15deg);color:var(--navy);font:17px/1.45 Fredoka,"Comic Sans MS",system-ui,sans-serif;min-height:100vh;overflow-x:clip}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px max(4vw,16px) 6px}
+h1{margin:0;font-size:clamp(24px,5vw,40px);line-height:1.05;font-weight:700;color:var(--coral);-webkit-text-stroke:0;text-shadow:3px 3px 0 #fff,-2px -2px 0 #fff,2px -2px 0 #fff,-2px 2px 0 #fff}
+h1 small{display:block;font-size:.5em;color:var(--navy);text-shadow:none;font-weight:600;margin-top:4px}
+.stars{display:flex;align-items:center;gap:6px;background:var(--paper);border-radius:999px;padding:8px 16px;font-weight:700;font-size:20px;box-shadow:0 5px 0 rgba(46,58,89,.25);white-space:nowrap}
+.stars b{color:var(--amber);font-size:26px;line-height:1}
+main{max-width:760px;margin:0 auto;padding:6px 16px 24px}
+.book{position:relative;background:#E9DCC0;border-radius:22px;padding:10px 14px 14px 10px;box-shadow:0 18px 30px rgba(46,58,89,.3)}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:14px;scrollbar-width:none;background:#fff}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:center;position:relative;aspect-ratio:1/1}
+.slide img.pg{width:100%;height:100%;display:block;object-fit:cover;user-select:none;-webkit-user-drag:none}
+.hit{position:absolute;inset:0;cursor:pointer;background:none;border:0;padding:0}
+.spot{position:absolute;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;border:6px dashed transparent}
+.spot.found{border-color:var(--amber);background:rgba(242,169,59,.18);animation:pop .5s ease-out}
+.burst{position:absolute;pointer-events:none;font-size:44px;color:var(--amber);transform:translate(-50%,-50%);animation:rise 1s ease-out forwards;text-shadow:0 2px 0 #fff}
+.miss{position:absolute;pointer-events:none;transform:translate(-50%,-50%);background:#fff;color:var(--coral);border-radius:999px;padding:4px 12px;font-weight:700;animation:fade 1s forwards}
+@keyframes pop{0%{transform:translate(-50%,-50%) scale(.3)}70%{transform:translate(-50%,-50%) scale(1.15)}100%{transform:translate(-50%,-50%) scale(1)}}
+@keyframes rise{to{transform:translate(-50%,-160%) scale(1.6);opacity:0}}
+@keyframes fade{to{opacity:0;transform:translate(-50%,-120%)}}
+.end{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;padding:5%;background:var(--paper);height:100%}
+.end h2{margin:0;font-size:clamp(24px,5.5vw,42px);line-height:1.05;color:var(--purple)}
+.badge{width:clamp(110px,26vw,170px);aspect-ratio:1;border-radius:50%;background:var(--amber);border:8px solid #fff;outline:6px solid var(--amber);display:grid;place-items:center;color:#fff;font-weight:700;font-size:clamp(15px,3.2vw,20px);line-height:1.1;padding:12px;box-shadow:0 8px 0 rgba(46,58,89,.2)}
+.badge span{font-size:2.3em;display:block}
+.locked{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%;max-width:460px}
+.locked div{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:1}
+.locked img{width:100%;height:100%;object-fit:cover;filter:blur(5px) saturate(.8);transform:scale(1.1)}
+.locked div::after{content:"?";position:absolute;inset:0;display:grid;place-items:center;font-size:44px;font-weight:700;color:#fff;background:rgba(75,46,131,.45)}
+.end p{margin:0;max-width:44ch}
+.end .pub{font-size:15px;color:#7a5a3c}
+nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px}
+nav button{width:64px;height:64px;border-radius:50%;border:0;background:var(--coral);color:#fff;font:700 30px Fredoka,system-ui,sans-serif;cursor:pointer;box-shadow:0 6px 0 #b9442f;flex:none}
+nav button:active{transform:translateY(4px);box-shadow:0 2px 0 #b9442f}
+nav button:disabled{background:#cfd6dd;box-shadow:0 6px 0 #aab3bc;cursor:default}
+nav button:focus-visible,.hit:focus-visible,.snd:focus-visible{outline:4px solid var(--purple);outline-offset:3px}
+.dots{display:flex;gap:7px;flex-wrap:wrap;justify-content:center}
+.dots i{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.7)}
+.dots i.on{background:var(--purple);transform:scale(1.25)}
+.guide{display:flex;align-items:flex-end;gap:10px;margin-top:14px}
+.guide img{width:clamp(84px,20vw,130px);flex:none;filter:drop-shadow(0 6px 4px rgba(46,58,89,.25))}
+.bubble{position:relative;background:#fff;border-radius:22px;padding:14px 18px;font-size:clamp(17px,3.6vw,22px);font-weight:600;color:var(--navy);margin-bottom:24px;box-shadow:0 5px 0 rgba(46,58,89,.15);flex:1}
+.bubble::before{content:"";position:absolute;left:-14px;bottom:18px;border:10px solid transparent;border-right:16px solid #fff;border-left:0}
+.bubble em{font-style:normal;color:var(--coral)}
+.snd{background:var(--paper);border:0;border-radius:999px;padding:10px 14px;font:600 15px Fredoka,system-ui,sans-serif;color:var(--navy);cursor:pointer;min-height:44px;box-shadow:0 4px 0 rgba(46,58,89,.2)}
+footer{text-align:center;font-size:14px;color:var(--navy);padding:4px 16px 20px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Tick-Tock Through Time<small>Sneak peek with Ollie the Owl</small></h1>
+  <div class="stars" aria-live="polite"><b>★</b><span id="count">0</span>/6</div>
+</header>
+<main>
+  <div class="book"><div class="track" id="track"></div></div>
+  <nav>
+    <button id="prev" aria-label="Previous page">‹</button>
+    <div class="dots" id="dots"></div>
+    <button id="next" aria-label="Next page">›</button>
+  </nav>
+  <div class="guide">
+    <img id="owl" src="img/ollie_wave.png" alt="Ollie the Owl">
+    <div class="bubble" id="say" aria-live="polite">Hoo-hoo! I'm Ollie. Tap the arrow to open the book!</div>
+  </div>
+  <p style="text-align:center;margin:14px 0 0"><button class="snd" id="snd" aria-pressed="true">Tick-tock sound: on</button></p>
+</main>
+<footer>A J Publications sneak peek · Written &amp; illustrated by Jay Vaishnav</footer>
+
+<script>
+{
+const pages=[
+ {img:'p00',say:"Hoo-hoo! I'm Ollie. Tap the arrow to open the book!"},
+ {img:'p02',say:"This is me! Can you <em>find the Moon</em>? Tap it!",spot:[13.8,11.5,8],got:"You found the Moon! Owls love the night."},
+ {img:'p03',say:"No clocks yet! Who woke people up? <em>Find the rooster!</em>",spot:[16.7,45,8],got:"Cock-a-doodle-doo! That was the alarm clock!"},
+ {img:'p04',say:"Shadows tell the time! <em>Tap the sundial.</em>",spot:[54,49.5,8],got:"Yes! The shadow points to the time."},
+ {img:'p05',say:"Glug, glug! <em>Find the bowl that sinks</em> in the water.",spot:[73,43.5,8],got:"That's the ghati! When it sinks, time is up."},
+ {img:'p06',say:"Ding! <em>Find the dragon</em> that holds the incense clock.",spot:[54,35,9],got:"The dragon clock drops a ball: ding!"},
+ {img:'p07',say:"Swish! <em>Find the hourglass</em> on the ship's deck.",spot:[62.5,50.5,7],got:"Flip it over: swish! The sand starts again."},
+ {end:true}
+];
+const T=document.getElementById('track'),D=document.getElementById('dots'),say=document.getElementById('say'),owl=document.getElementById('owl'),cnt=document.getElementById('count');
+const found=new Set();let cur=0,snd=true,ac=null;
+T.innerHTML=pages.map((p,i)=>p.end?`<div class="slide" data-i="${i}"><div class="end">
+  <div class="badge" id="badge"><div><span>★</span>Time-Traveller</div></div>
+  <h2 id="endTitle">What happens next?</h2>
+  <p>Ollie flies on to giant clock towers, a swinging secret and watches you wear on your wrist…</p>
+  <div class="locked"><div><img src="img/p08.jpg" alt=""></div><div><img src="img/p09.jpg" alt=""></div><div><img src="img/p11.jpg" alt=""></div></div>
+  <p><b>Find out in the book!</b> Launching Saturday, 6 February 2027.</p>
+  <p class="pub">J Publications</p></div></div>`
+ :`<div class="slide" data-i="${i}"><img class="pg" src="img/${p.img}.jpg" alt="Page ${i}" draggable="false">${p.spot?`<span class="spot" style="left:${p.spot[0]}%;top:${p.spot[1]}%;width:${p.spot[2]*2.4}%;height:${p.spot[2]*2.4}%"></span><button class="hit" aria-label="Tap the picture to find it"></button>`:''}</div>`).join('');
+D.innerHTML=pages.map(()=>'<i></i>').join('');
+const slides=[...T.children];
+
+function tick(){ if(!snd)return; try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();[0,.18].forEach((d,k)=>{const o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=k?1400:1900;g.gain.setValueAtTime(.12,ac.currentTime+d);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d+.06);o.connect(g).connect(ac.destination);o.start(ac.currentTime+d);o.stop(ac.currentTime+d+.07)})}catch(e){} }
+function chime(){ if(!snd)return; try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();[660,880,1320].forEach((f,k)=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.setValueAtTime(.15,ac.currentTime+k*.09);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+k*.09+.35);o.connect(g).connect(ac.destination);o.start(ac.currentTime+k*.09);o.stop(ac.currentTime+k*.09+.4)})}catch(e){} }
+
+function show(i){
+  cur=i;const p=pages[i];
+  [...D.children].forEach((d,k)=>d.classList.toggle('on',k===i));
+  document.getElementById('prev').disabled=i===0;document.getElementById('next').disabled=i===pages.length-1;
+  if(p.end){const n=found.size;say.innerHTML=n===6?"WOW! You found everything! You're a real <em>Time-Traveller</em>!":`You found <em>${n} of 6</em>! Swipe back to find the rest, or read it all in the book!`;owl.src='img/ollie_cheer.png';
+    document.getElementById('endTitle').textContent=n===6?'You earned your badge!':'What happens next?';document.getElementById('badge').style.opacity=n===6?1:.45}
+  else{say.innerHTML=found.has(i)?p.got+' Tap › for the next page!':p.say;owl.src=i===0?'img/ollie_wave.png':found.has(i)?'img/ollie_cheer.png':'img/ollie_surprised.png'}
+}
+function go(i){i=Math.max(0,Math.min(pages.length-1,i));slides[i].scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'})}
+document.getElementById('prev').onclick=()=>go(cur-1);
+document.getElementById('next').onclick=()=>go(cur+1);
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+let st;T.addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(()=>{const i=Math.round(T.scrollLeft/T.clientWidth);if(i!==cur){show(i);tick()}},90)});
+
+T.addEventListener('click',e=>{
+  const b=e.target.closest('.hit');if(!b)return;
+  const sl=b.parentElement,i=+sl.dataset.i,p=pages[i];if(found.has(i))return;
+  const r=sl.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*100,y=(e.clientY-r.top)/r.height*100;
+  if(Math.hypot(x-p.spot[0],y-p.spot[1])<=p.spot[2]*1.25){
+    found.add(i);cnt.textContent=found.size;sl.querySelector('.spot').classList.add('found');
+    const s=document.createElement('span');s.className='burst';s.textContent='★';s.style.left=p.spot[0]+'%';s.style.top=p.spot[1]+'%';sl.appendChild(s);setTimeout(()=>s.remove(),1000);
+    chime();show(i);
+  }else{
+    const m=document.createElement('span');m.className='miss';m.textContent='Try again!';m.style.left=x+'%';m.style.top=y+'%';sl.appendChild(m);setTimeout(()=>m.remove(),1000);
+  }
+});
+document.getElementById('snd').onclick=e=>{snd=!snd;e.target.textContent='Tick-tock sound: '+(snd?'on':'off');e.target.setAttribute('aria-pressed',snd)};
+show(0);
+}
+</script>
+</body>
+</html>
